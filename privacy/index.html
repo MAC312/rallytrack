@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Informativa sulla privacy di RallyTrack">
 <title>Informativa sulla privacy — RallyTrack</title>
+<link rel="alternate" hreflang="it" href="https://mac312.github.io/rallytrack/privacy/">
+<link rel="alternate" hreflang="en" href="https://mac312.github.io/rallytrack/en/privacy/">
+<link rel="alternate" hreflang="fr" href="https://mac312.github.io/rallytrack/fr/privacy/">
+<link rel="alternate" hreflang="es" href="https://mac312.github.io/rallytrack/es/privacy/">
+<link rel="alternate" hreflang="de" href="https://mac312.github.io/rallytrack/de/privacy/">
 <style>
   :root {
     --ground: #f6f8f8;
@@ -196,15 +201,32 @@
     flex-direction: column;
     gap: 0.35rem;
   }
+
+  .languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .languages [aria-current] { color: var(--muted); font-weight: 600; }
 </style>
 </head>
 <body>
 <div class="sheet">
 
+  <nav class="languages" aria-label="Language">
+    <span aria-current="page" lang="it">Italiano</span>
+    <a href="../en/privacy/" lang="en" hreflang="en">English</a>
+    <a href="../fr/privacy/" lang="fr" hreflang="fr">Français</a>
+    <a href="../es/privacy/" lang="es" hreflang="es">Español</a>
+    <a href="../de/privacy/" lang="de" hreflang="de">Deutsch</a>
+  </nav>
+
   <header class="masthead">
     <div class="eyebrow">RallyTrack</div>
     <h1>Informativa sulla privacy</h1>
-    <div class="updated">Ultimo aggiornamento: 18 dicembre 2026</div>
+    <div class="updated">Ultimo aggiornamento: 20 dicembre 2026</div>
   </header>
 
   <p class="intro">
@@ -213,7 +235,7 @@
 
   <div class="summary">
     <p>
-      <strong>RallyTrack non raccoglie, non conserva e non trasmette alcun dato personale.</strong>
+      <strong>RallyTrack non raccoglie e non trasmette alcun dato personale.</strong>
       Non ci sono server, non ci sono account, non c'è pubblicità, non c'è alcun sistema di analisi
       o tracciamento.
     </p>
@@ -238,8 +260,9 @@
     <p>I dati di posizione:</p>
     <ul>
       <li>non vengono inviati ad alcun server, dello sviluppatore o di terzi;</li>
-      <li>non vengono salvati in modo permanente: restano in memoria durante l'uso e si azzerano
-        alla chiusura dell'app o con i comandi di reset;</li>
+      <li>non vengono conservati come storico: l'app non registra il percorso. Dalla versione 2.0.1
+        il dispositivo del pilota salva solo il punto di partenza della tratta in corso, come
+        descritto più sotto;</li>
       <li>vengono usati anche quando l'app non è in primo piano, perché durante una gara il
         conteggio dei chilometri non deve interrompersi (per esempio durante una telefonata).
         Quando questo accade, iOS mostra l'indicatore blu di posizione attiva.</li>
@@ -263,9 +286,20 @@
   <section>
     <h2>Dati salvati sul dispositivo</h2>
     <p>
-      L'app conserva localmente solo due preferenze: il <strong>ruolo scelto</strong> per quel dispositivo (pilota
-    o navigatore), così da non richiederlo a ogni avvio, e la <strong>lingua dell'interfaccia</strong>.
-    Si cancellano disinstallando l'app.
+      L'app conserva localmente due preferenze: il <strong>ruolo scelto</strong> per quel dispositivo
+      (pilota o navigatore), così da non richiederlo a ogni avvio, e la <strong>lingua
+      dell'interfaccia</strong>.
+    </p>
+    <p>
+      Dalla versione 2.0.1 il dispositivo del pilota salva anche lo <strong>stato della gara in
+      corso</strong>, per non perderlo se l'app si chiude o il dispositivo si riavvia: chilometri,
+      tempi, rotta media, numero e lunghezza della tratta, target, tolleranze e coordinate del punto
+      di partenza della tratta. Questi dati restano solo su quel dispositivo, sono esclusi dal
+      backup e vengono sovrascritti man mano che la gara procede. Il comando FINE GARA azzera i dati
+      della gara e cancella le coordinate.
+    </p>
+    <p>
+      Disinstallando l'app si cancella tutto.
     </p>
   </section>
 
