@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Informativa sulla privacy di RallyTrack">
+<title>Informativa sulla privacy — RallyTrack</title>
+<link rel="alternate" hreflang="it" href="https://mac312.github.io/rallytrack/v2.0.2/privacy/">
+<link rel="alternate" hreflang="en" href="https://mac312.github.io/rallytrack/v2.0.2/en/privacy/">
+<link rel="alternate" hreflang="fr" href="https://mac312.github.io/rallytrack/v2.0.2/fr/privacy/">
+<link rel="alternate" hreflang="es" href="https://mac312.github.io/rallytrack/v2.0.2/es/privacy/">
+<link rel="alternate" hreflang="de" href="https://mac312.github.io/rallytrack/v2.0.2/de/privacy/">
+<style>
+  :root {
+    --ground: #f6f8f8;
+    --surface: #ffffff;
+    --panel: #eef4f5;
+    --ink: #10171a;
+    --muted: #566268;
+    --hairline: #d5dee0;
+    --accent: #0d7f90;
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0e1315;
+      --surface: #141b1e;
+      --panel: #172226;
+      --ink: #e7eef0;
+      --muted: #93a2a8;
+      --hairline: #26343a;
+      --accent: #4cc9dc;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0e1315;
+    --surface: #141b1e;
+    --panel: #172226;
+    --ink: #e7eef0;
+    --muted: #93a2a8;
+    --hairline: #26343a;
+    --accent: #4cc9dc;
+  }
+
+  :root[data-theme="light"] {
+    --ground: #f6f8f8;
+    --surface: #ffffff;
+    --panel: #eef4f5;
+    --ink: #10171a;
+    --muted: #566268;
+    --hairline: #d5dee0;
+    --accent: #0d7f90;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 2.5rem) 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(1.85rem, 5vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .updated {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .intro {
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+
+  .summary {
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    padding: 1.5rem clamp(1.1rem, 4vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .summary p { font-size: 1.0625rem; }
+
+  dl.facts {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.6rem 1.5rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  dl.facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    align-self: center;
+  }
+
+  dl.facts dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: right;
+    color: var(--ink);
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-left: 1.15rem;
+  }
+
+  li::marker { color: var(--accent); }
+
+  .short-answer {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  footer {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.875rem;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .languages [aria-current] { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <nav class="languages" aria-label="Language">
+    <span aria-current="page" lang="it">Italiano</span>
+    <a href="../en/privacy/" lang="en" hreflang="en">English</a>
+    <a href="../fr/privacy/" lang="fr" hreflang="fr">Français</a>
+    <a href="../es/privacy/" lang="es" hreflang="es">Español</a>
+    <a href="../de/privacy/" lang="de" hreflang="de">Deutsch</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="eyebrow">RallyTrack</div>
+    <h1>Informativa sulla privacy</h1>
+    <div class="updated">Ultimo aggiornamento: 22 dicembre 2026</div>
+  </header>
+
+  <p class="intro">
+    RallyTrack è un'app di navigazione per equipaggi di rally raid, sviluppata da Marco Andrea Coianiz.
+  </p>
+
+  <div class="summary">
+    <p>
+      <strong>RallyTrack non raccoglie e non trasmette alcun dato personale.</strong>
+      Non ci sono server, non ci sono account, non c'è pubblicità, non c'è alcun sistema di analisi
+      o tracciamento.
+    </p>
+    <dl class="facts">
+      <dt>Dati raccolti</dt>
+      <dd>Nessuno</dd>
+      <dt>Account richiesto</dt>
+      <dd>No</dd>
+      <dt>Servizi di terze parti</dt>
+      <dd>Nessuno</dd>
+      <dt>Posizione</dt>
+      <dd>Solo a bordo</dd>
+    </dl>
+  </div>
+
+  <section>
+    <h2>Posizione</h2>
+    <p>
+      L'app usa il GPS del dispositivo per calcolare velocità, rotta, distanza percorsa e distanza
+      residua della tratta. Questi calcoli avvengono <strong>interamente sul dispositivo</strong>.
+    </p>
+    <p>I dati di posizione:</p>
+    <ul>
+      <li>non vengono inviati ad alcun server, dello sviluppatore o di terzi;</li>
+      <li>non vengono conservati come storico: l'app non registra il percorso. Dalla versione 2.0.1
+        il dispositivo del pilota salva solo il punto di partenza della tratta in corso, come
+        descritto più sotto;</li>
+      <li>vengono usati anche quando l'app non è in primo piano, perché durante una gara il
+        conteggio dei chilometri non deve interrompersi (per esempio durante una telefonata).
+        Quando questo accade, iOS mostra l'indicatore blu di posizione attiva.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Collegamento tra i due dispositivi</h2>
+    <p>
+      I due dispositivi dell'equipaggio (quello del pilota e quello del navigatore) si collegano
+      <strong>direttamente tra loro</strong> tramite la rete locale e il Bluetooth, con la
+      tecnologia MultipeerConnectivity di Apple. Su questo collegamento viaggiano solo i dati di
+      gara in corso: velocità, rotta, distanze, impostazioni e comandi.
+    </p>
+    <p>
+      Il collegamento è diretto tra i due dispositivi: non passa da internet e non transita da
+      alcun server.
+    </p>
+  </section>
+
+  <section>
+    <h2>Dati salvati sul dispositivo</h2>
+    <p>
+      L'app conserva localmente tre preferenze: il <strong>ruolo scelto</strong> per quel dispositivo
+      (pilota o navigatore), così da non richiederlo a ogni avvio, la <strong>lingua dell'interfaccia</strong> e, dalla versione 2.0.2, <strong>se la guida iniziale è già stata vista</strong>, così da non mostrarla a ogni avvio.
+    </p>
+    <p>
+      Dalla versione 2.0.1 il dispositivo del pilota salva anche lo <strong>stato della gara in
+      corso</strong>, per non perderlo se l'app si chiude o il dispositivo si riavvia: chilometri,
+      tempi, rotta media, numero e lunghezza della tratta, target, tolleranze e coordinate del punto
+      di partenza della tratta. Questi dati restano solo su quel dispositivo, sono esclusi dal
+      backup e vengono sovrascritti man mano che la gara procede. Il comando FINE GARA azzera i dati
+      della gara e cancella le coordinate.
+    </p>
+    <p>
+      Disinstallando l'app si cancella tutto.
+    </p>
+  </section>
+
+  <section>
+    <h2>Dati raccolti dallo sviluppatore</h2>
+    <p class="short-answer">Nessuno.</p>
+  </section>
+
+  <section>
+    <h2>Servizi di terze parti</h2>
+    <p>Nessuno. RallyTrack non integra librerie di analisi, pubblicità o tracciamento.</p>
+  </section>
+
+  <section>
+    <h2>I tuoi diritti</h2>
+    <p>
+      Poiché nessun dato lascia i tuoi dispositivi e nessuno viene conservato da terzi, i diritti
+      di accesso, rettifica e cancellazione si esercitano direttamente: disinstallando l'app,
+      oppure revocando in qualsiasi momento il permesso di localizzazione da Impostazioni di iOS.
+    </p>
+  </section>
+
+  <section>
+    <h2>Minori</h2>
+    <p>L'app non raccoglie dati, quindi non raccoglie dati di minori.</p>
+  </section>
+
+  <section>
+    <h2>Modifiche a questa informativa</h2>
+    <p>
+      Eventuali modifiche saranno pubblicate a questo stesso indirizzo, con la data di
+      aggiornamento in cima alla pagina.
+    </p>
+  </section>
+
+  <section>
+    <h2>Titolare del trattamento e contatti</h2>
+    <p>
+      Titolare del trattamento è Marco Andrea Coianiz, sviluppatore dell'app. Per qualsiasi domanda
+      su questa informativa: <a href="mailto:mcoianiz@gmail.com">mcoianiz@gmail.com</a>
+    </p>
+  </section>
+
+  <footer>
+    <div>RallyTrack — app di navigazione per rally raid</div>
+    <div>Sviluppata da Marco Andrea Coianiz</div>
+  </footer>
+
+</div>
+</body>
+</html>
