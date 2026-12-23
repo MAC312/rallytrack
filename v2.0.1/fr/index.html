@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Assistance pour RallyTrack, navigation pour rallye-raid">
+<title>Assistance — RallyTrack</title>
+<link rel="alternate" hreflang="it" href="https://mac312.github.io/rallytrack/v2.0.1/">
+<link rel="alternate" hreflang="en" href="https://mac312.github.io/rallytrack/v2.0.1/en/">
+<link rel="alternate" hreflang="fr" href="https://mac312.github.io/rallytrack/v2.0.1/fr/">
+<link rel="alternate" hreflang="es" href="https://mac312.github.io/rallytrack/v2.0.1/es/">
+<link rel="alternate" hreflang="de" href="https://mac312.github.io/rallytrack/v2.0.1/de/">
+<style>
+  :root {
+    --ground: #f6f8f8;
+    --surface: #ffffff;
+    --panel: #eef4f5;
+    --ink: #10171a;
+    --muted: #566268;
+    --hairline: #d5dee0;
+    --accent: #0d7f90;
+    --warn: #a8461f;
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0e1315;
+      --surface: #141b1e;
+      --panel: #172226;
+      --ink: #e7eef0;
+      --muted: #93a2a8;
+      --hairline: #26343a;
+      --accent: #4cc9dc;
+      --warn: #e29063;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0e1315;
+    --surface: #141b1e;
+    --panel: #172226;
+    --ink: #e7eef0;
+    --muted: #93a2a8;
+    --hairline: #26343a;
+    --accent: #4cc9dc;
+    --warn: #e29063;
+  }
+
+  :root[data-theme="light"] {
+    --ground: #f6f8f8;
+    --surface: #ffffff;
+    --panel: #eef4f5;
+    --ink: #10171a;
+    --muted: #566268;
+    --hairline: #d5dee0;
+    --accent: #0d7f90;
+    --warn: #a8461f;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 2.5rem) 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(1.85rem, 5vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .intro { color: var(--muted); }
+
+  .contact-card {
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    padding: 1.35rem clamp(1.1rem, 4vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .contact-card .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-card a {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .contact-card .note {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .qa {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .qa p { color: var(--muted); }
+
+  dl.specs {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.65rem 1.5rem;
+    margin: 0;
+  }
+
+  dl.specs dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 0.25rem;
+  }
+
+  dl.specs dd { margin: 0; }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-left: 1.35rem;
+  }
+
+  ol::marker, li::marker { color: var(--accent); }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-left: 1.15rem;
+  }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    padding: 0.05em 0.45em;
+    white-space: nowrap;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  footer {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.875rem;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .languages [aria-current] { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <nav class="languages" aria-label="Language">
+    <a href="../" lang="it" hreflang="it">Italiano</a>
+    <a href="../en/" lang="en" hreflang="en">English</a>
+    <span aria-current="page" lang="fr">Français</span>
+    <a href="../es/" lang="es" hreflang="es">Español</a>
+    <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="eyebrow">RallyTrack</div>
+    <h1>Assistance</h1>
+    <div class="intro">RallyTrack est l'instrumentation de navigation d'un équipage de rallye-raid : l'iPad devant le pilote affiche les données, l'iPhone entre les mains du copilote définit les étapes et les cibles.</div>
+  </header>
+
+  <div class="contact-card">
+    <div class="label">Écrivez-moi</div>
+    <a href="mailto:mcoianiz@gmail.com">mcoianiz@gmail.com</a>
+    <div class="note">Pour signaler un problème, il est très utile d'indiquer : le modèle des deux appareils, la version d'iOS et le numéro de build de l'app (en bas de l'onglet RÉGLAGES du copilote).</div>
+  </div>
+
+  <section>
+    <h2>Ce qu'il faut</h2>
+    <dl class="specs">
+      <dt>Appareils</dt>
+      <dd>Deux appareils iOS ou iPadOS. Un seul suffit aussi : en mode Pilote, l'app fonctionne entièrement de manière autonome.</dd>
+      <dt>Système</dt>
+      <dd>iOS / iPadOS 17 ou version ultérieure.</dd>
+      <dt>Réseau</dt>
+      <dd>Aucun. Les deux appareils se connectent directement entre eux : pas besoin de partage de connexion, de réseau Wi-Fi ni de couverture mobile.</dd>
+      <dt>Autorisations</dt>
+      <dd>Position (sur l'appareil du pilote), réseau local et Bluetooth (sur les deux).</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Premier lancement</h2>
+    <ol>
+      <li>Installez l'app sur les deux appareils.</li>
+      <li>Au premier lancement, chaque appareil demande son rôle : choisissez <span class="chip">PILOTE</span> sur celui fixé au tableau de bord et <span class="chip">COPILOTE</span> sur l'autre.</li>
+      <li>Accordez les autorisations demandées. Sur l'appareil du pilote, à la demande de position, choisissez <strong>Toujours</strong> : cela évite que le décompte des kilomètres s'interrompe lors d'un appel ou du verrouillage de l'écran.</li>
+      <li>Activez le Wi-Fi et le Bluetooth sur les deux, même sans être connectés à un réseau : ce sont les deux canaux que l'app utilise pour faire communiquer les appareils.</li>
+      <li>La connexion démarre toute seule. Quand elle est active, l'appareil du pilote affiche <span class="chip">COPILOTE OK</span> en vert et celui du copilote <span class="chip">PILOTE CONNECTÉ</span>.</li>
+    </ol>
+    <p>Le rôle peut être changé à tout moment depuis RÉGLAGES → <em>Changer le rôle de l'appareil</em>.</p>
+  </section>
+
+  <section>
+    <h2>Utilisation en course</h2>
+    <div class="qa">
+      <div>
+        <h3>Démarrer la course</h3>
+        <p>Sur l'appareil du copilote, onglet RÉGLAGES → DÉPART COURSE. L'app demande la longueur de la première étape : elle se saisit en chiffres, les deux derniers étant les décimales — 456 signifie 4,56 km. La longueur est facultative : elle sert uniquement à savoir combien il reste jusqu'à la fin.</p>
+      </div>
+      <div>
+        <h3>Terminer une étape et commencer la suivante</h3>
+        <p>Sur l'appareil du pilote, touchez le cadre bleu clair KM ÉTAPE : il remet à zéro les kilomètres de l'étape, augmente le numéro et repart de là. La même commande existe chez le copilote, dont l'appareil demande ensuite la longueur de la nouvelle étape.</p>
+      </div>
+      <div>
+        <h3>Corriger les kilomètres</h3>
+        <p>Les touches <span class="chip">−</span> et <span class="chip">+</span> corrigent la distance de 10 mètres par pression ; en les maintenant, on avance par 100 mètres. Les corrections s'appliquent à l'étape et au total.</p>
+      </div>
+      <div>
+        <h3>Revenir en arrière après une erreur</h3>
+        <p><span class="chip">INVERSER</span> fait décompter les kilomètres au lieu de les ajouter : en refaisant la route en sens inverse, le compteur revient au bon point. Touchez à nouveau pour le désactiver.</p>
+      </div>
+      <div>
+        <h3>Tout arrêter</h3>
+        <p><span class="chip">PAUSE</span> fige les distances et les chronomètres, par exemple à un contrôle ou pendant un arrêt. À la reprise, ils repartent de là où ils étaient.</p>
+      </div>
+      <div>
+        <h3>Cibles de cap et de vitesse</h3>
+        <p>Elles se règlent sur l'appareil du copilote, dans l'onglet DONNÉES. Une fois définies, le pilote voit l'écart et l'indication : MAINTENIR, ACCÉLÉRER ou RALENTIR pour la vitesse, TOUT DROIT, DROITE ou GAUCHE pour le cap. Si elles restent à zéro, l'app les ignore simplement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>En cas de problème</h2>
+    <div class="qa">
+      <div>
+        <h3>Les deux appareils ne se connectent pas</h3>
+        <p>Au démarrage, la connexion peut prendre jusqu'à une minute : c'est normal, laissez faire. Si elle ne s'établit pas au bout de quelques minutes, vérifiez que le Wi-Fi et le Bluetooth sont activés sur les deux appareils, qu'ils sont proches l'un de l'autre et que l'autorisation <em>Réseau local</em> a été accordée au premier lancement (Réglages iOS → RallyTrack). Redémarrer l'app sur les deux appareils résout la plupart des cas.</p>
+      </div>
+      <div>
+        <h3>L'appareil du pilote affiche COPILOTE MUET</h3>
+        <p>Cela signifie que la session est connectée, mais que rien n'arrive de l'appareil du copilote depuis plus de cinq secondes. Il suffit en général d'y remettre l'app au premier plan. Entre-temps, l'appareil du pilote continue de tout calculer seul : les données affichées restent correctes.</p>
+      </div>
+      <div>
+        <h3>L'appareil du copilote affiche EN ATTENTE DU PILOTE</h3>
+        <p>Il n'a pas encore reçu de données. Si vous utilisez un seul appareil, c'est le comportement prévu : celui du copilote est une télécommande, les données viennent de celui du pilote.</p>
+      </div>
+      <div>
+        <h3>La vitesse reste à zéro ou la position ne se met pas à jour</h3>
+        <p>Dans Réglages iOS → RallyTrack, vérifiez que la position est réglée sur <strong>Toujours</strong> et que la position exacte est activée. En extérieur, les barres de précision GPS, visibles sur l'appareil du copilote, devraient se remplir en quelques secondes.</p>
+      </div>
+      <div>
+        <h3>L'écran s'éteint pendant la course</h3>
+        <p>Cela ne devrait pas arriver : l'app garde l'écran allumé tant qu'elle est au premier plan. Si cela se produit, vérifiez qu'aucun mode d'économie d'énergie ne force l'extinction.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Confidentialité</h2>
+    <p>RallyTrack ne collecte aucune donnée : la position est traitée uniquement à bord et ne quitte pas les deux appareils de l'équipage. Les détails figurent dans la <a href="privacy/">politique de confidentialité</a>.</p>
+  </section>
+
+  <footer>
+    <div>RallyTrack — app de navigation pour rallye-raid</div>
+    <div>Développée par Marco Andrea Coianiz</div>
+  </footer>
+
+</div>
+</body>
+</html>
